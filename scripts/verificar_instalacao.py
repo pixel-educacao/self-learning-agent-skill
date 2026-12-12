@@ -20,7 +20,10 @@ from pathlib import Path
 ABRE = "<!-- loop-aprendizado v1 -->"
 FECHA = "<!-- /loop-aprendizado v1 -->"
 HERDADAS = 10
-REGRAS = 8
+REGRAS = 9
+PORTAS_MIN = 6
+LINKS_MIN = 8
+DOMINIOS = ("www.youtube.com", "code.claude.com", "www.anthropic.com")
 
 resultados: list[tuple[bool, str, str]] = []
 
@@ -47,6 +50,9 @@ def conferir_agents(casa: Path, original: Path | None) -> None:
     check("## Loop de aprendizado" in bloco, "título do bloco")
     numeradas = re.findall(r"^(\d+)\. \*\*", bloco, re.M)
     check(numeradas == [str(i) for i in range(1, REGRAS + 1)], f"{REGRAS} regras no bloco", f"achei {len(numeradas)}")
+    m = re.search(r"Minhas portas sem volta:\n((?:[ \t]+- .+\n?)+)", bloco)
+    portas = re.findall(r"^[ \t]+- ", m.group(1), re.M) if m else []
+    check(len(portas) >= PORTAS_MIN, "lista de portas sem volta", f"achei {len(portas)} itens")
     if original is not None:
         antes = s[: s.index(ABRE)].rstrip()
         orig = original.read_text(encoding="utf-8").rstrip()
@@ -90,6 +96,18 @@ def conferir_teste(casa: Path) -> None:
           f"vezes = {vezes.group(1) if vezes else 'não achei'}")
 
 
+def conferir_referencias(casa: Path) -> None:
+    p = casa / "licoes" / "REFERENCIAS.md"
+    if not p.is_file():
+        check(False, "referências instaladas", str(p))
+        return
+    s = p.read_text(encoding="utf-8")
+    links = re.findall(r"https://([^/\s]+)/\S*", s)
+    check(len(links) >= LINKS_MIN, "referências com links", f"achei {len(links)}")
+    estranhos = sorted({d for d in links if d not in DOMINIOS})
+    check(not estranhos, "links só das fontes do kit", ", ".join(estranhos))
+
+
 def conferir_skill(casa: Path) -> None:
     p = casa / "skills" / "aprender-com-erro" / "SKILL.md"
     ok = p.is_file() and re.search(r"^name:\s*aprender-com-erro\s*$", p.read_text(encoding="utf-8"), re.M)
@@ -109,6 +127,7 @@ def main(argv: list[str] | None = None) -> int:
     conferir_agents(a.casa, a.original)
     conferir_registro(a.casa / "licoes" / "REGISTRO.md", a.nova, "registro")
     conferir_skill(a.casa)
+    conferir_referencias(a.casa)
     conferir_teste(a.casa)
     for ok, nome, det in resultados:
         print(f"{'PASSOU' if ok else 'FALHOU'}  {nome}" + (f"  ({det})" if det and not ok else ""))

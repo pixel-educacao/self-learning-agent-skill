@@ -60,6 +60,7 @@ class Verificador(unittest.TestCase):
         (self.casa / "AGENTS.md").write_text(ORIGINAL.rstrip() + "\n\n" + bloco(2) + "\n", encoding="utf-8")
         (self.casa / "licoes" / "REGISTRO.md").write_text(registro(), encoding="utf-8")
         (self.casa / "skills" / "aprender-com-erro" / "SKILL.md").write_text(bloco(3) + "\n", encoding="utf-8")
+        (self.casa / "licoes" / "REFERENCIAS.md").write_text(bloco(5) + "\n", encoding="utf-8")
         self.teste = self.casa / "arquivo" / "_teste-2026-12-12" / "REGISTRO.md"
         self.teste.write_text(com_licao(registro(), LICAO.format(vezes=2)), encoding="utf-8")
 
@@ -127,6 +128,22 @@ class Verificador(unittest.TestCase):
     def test_modelo_copiado_como_licao_falha(self):
         self.teste.write_text(com_licao(self.teste.read_text(encoding="utf-8"), "### L-NNN · título curto do erro\n\n"), encoding="utf-8")
         self.falha_em("modelo não virou lição")
+
+    def test_referencias_faltando_falha(self):
+        (self.casa / "licoes" / "REFERENCIAS.md").unlink()
+        self.falha_em("referências instaladas")
+
+    def test_link_inventado_falha(self):
+        p = self.casa / "licoes" / "REFERENCIAS.md"
+        p.write_text(p.read_text(encoding="utf-8") + "\n- Fonte: https://exemplo-inventado.com/video\n", encoding="utf-8")
+        self.falha_em("links só das fontes")
+
+    def test_portas_sem_volta_cortadas_falha(self):
+        p = self.casa / "AGENTS.md"
+        s = p.read_text(encoding="utf-8")
+        s = re.sub(r"(Minhas portas sem volta:\n)(?:[ \t]+- .+\n){3}", r"\1", s, count=1)
+        p.write_text(s, encoding="utf-8")
+        self.falha_em("portas sem volta")
 
     def test_skill_faltando_falha(self):
         (self.casa / "skills" / "aprender-com-erro" / "SKILL.md").unlink()
