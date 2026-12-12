@@ -73,4 +73,4 @@ python3 tests/test_verificar_instalacao.py
 
 ## Versão
 
-1.1.0 · dezembro de 2026 · Pixel AI Hub. Os números citados são dos autores das fontes e não foram auditados por nós.
+1.1.1 · dezembro de 2026 · Pixel AI Hub. Os números citados são dos autores das fontes e não foram auditados por nós.

@@ -26,7 +26,7 @@ Para quem não programa: a sua "pirâmide" é igual. Uma lista de portas sem vol
 - Verificação é o passo mais importante: a revisão olha provas como vídeo, print e diagrama ([9:38](https://www.youtube.com/watch?v=O_zcc6Xl12g&t=578s)). Um "mapa de funcionalidades" diz ao agente o que é "aquela coisa na barra lateral" ([10:36](https://www.youtube.com/watch?v=O_zcc6Xl12g&t=636s)). Regra 3.
 - Não automatize um loop ruim: se fazer e conferir ainda erra, rodar mais vezes só multiplica o erro ([16:00](https://www.youtube.com/watch?v=O_zcc6Xl12g&t=960s)). Regra 6.
 
-**Os números** ([13:30](https://www.youtube.com/watch?v=O_zcc6Xl12g&t=810s)): cerca de 11 mil mudanças em produção num mês, com cerca de 0,5% revertidas. Citando a engenheira Cindy Sridharan, cerca de 70% dos tokens do dia vão para verificar ([12:05](https://www.youtube.com/watch?v=O_zcc6Xl12g&t=725s)).
+**Os números** ([13:30](https://www.youtube.com/watch?v=O_zcc6Xl12g&t=810s)): 10.926 mudanças em produção em outubro (cerca de 11 mil), e a fatia revertida ficou estável em cerca de 0,5%. Citando a engenheira Cindy Sridharan, cerca de 70% dos tokens do dia vão para verificar ([12:05](https://www.youtube.com/watch?v=O_zcc6Xl12g&t=725s)).
 
 **O que ficou de fora do kit.** Ferramentas de programador (regras de lint, TLA+, Lean, testes de propriedade). O princípio entrou; a ferramenta não, porque o público do kit não programa.
 
@@ -39,7 +39,7 @@ Para quem não programa: a sua "pirâmide" é igual. Uma lista de portas sem vol
 1. **Pronto significa provado.** Defina antes o que conta como prova: site é print e todos os botões clicados; relatório é cada número batido com a origem. Regra 3.
 2. **Use como uma pessoa real usaria.** Teste passando não prova que faz o que você queria; o agente precisa abrir e usar. Regra 3.
 3. **Quem construiu não corrige a própria prova.** No experimento dele, o agente disse "tudo funciona" 73 vezes em 100 rodadas; um segundo agente achou erros que o primeiro nunca citou. Regra 4.
-4. **Portas sem volta recebem olho humano ou trava.** A partir do Matt Pocock: parágrafo ruim se corrige, e-mail enviado não volta. Ele conta que um agente mandou um cupom não aprovado para cerca de 150 mil pessoas. Liste as suas portas: enviar, apagar, pagar, publicar. O agente arquiva, não apaga. Regra 5.
+4. **Portas sem volta recebem olho humano ou trava.** A partir do Matt Pocock: parágrafo ruim se corrige, e-mail enviado não volta. No vídeo aparece o caso de um agente que mandou um cupom não aprovado para cerca de 150 mil pessoas. Liste as suas portas: enviar, apagar, pagar, publicar. O agente arquiva, não apaga. Regra 5.
 5. **Toda correção vira uma conferência.** Vem da Lauren. Regras 1 e 2.
 
 ## 3. Anthropic

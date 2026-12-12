@@ -1,7 +1,7 @@
 ---
 name: self-learning-agent
 description: 'Use quando o dono pedir para instalar o loop de aprendizado ou mandar este arquivo. Cria registro de lições, guardrails no AGENTS.md, referências e a skill aprender-com-erro; prova com 5 testes.'
-version: '1.1.0'
+version: '1.1.1'
 metadata:
   hermes:
     tags:
@@ -15,7 +15,7 @@ metadata:
 > 3. Quando ele mostrar o plano, responda **"pode"**. No fim ele te mostra a prova de que ficou configurado.
 >
 > Feito para o agente do Starter Kit do Pixel AI Hub (Hermes). No fim tem o jeito de usar no Claude e no ChatGPT.
-> Versão 1.1.0 · dezembro de 2026 · baseado na operação real da Amora, a agente do Bruno Okamoto, na palestra da Lauren Tan (time do Grok Bot), no vídeo do Nate Herk e nos guias de engenharia da Anthropic. Depois de instalado, pergunte ao agente "de onde vem essa regra?" e ele mostra a fonte.
+> Versão 1.1.1 · dezembro de 2026 · baseado na operação real da Amora, a agente do Bruno Okamoto, na palestra da Lauren Tan (time do Grok Bot), no vídeo do Nate Herk e nos guias de engenharia da Anthropic. Depois de instalado, pergunte ao agente "de onde vem essa regra?" e ele mostra a fonte.
 ---
 
 ## Para o agente: leia tudo antes de começar
@@ -218,7 +218,7 @@ Crie `licoes/REFERENCIAS.md` com exatamente este conteúdo. É o que você lê q
 - Nate Herk (regra 3): o agente que construiu disse "tudo funciona" 73 vezes em 100 rodadas; um segundo agente achou erros que o primeiro nunca mencionou. https://www.youtube.com/watch?v=M7DZS0WnrGA
 
 ## Regra 5: portas sem volta
-- Nate Herk (regra 4, a partir do Matt Pocock): parágrafo ruim se corrige depois; e-mail enviado, arquivo apagado e pagamento feito não voltam. Liste as portas sem volta do seu negócio: elas sempre passam por uma pessoa ou ficam bloqueadas. O agente arquiva, não apaga. O próprio Nate conta que um agente mandou um cupom não aprovado para cerca de 150 mil pessoas. https://www.youtube.com/watch?v=M7DZS0WnrGA
+- Nate Herk (regra 4, a partir do Matt Pocock): parágrafo ruim se corrige depois; e-mail enviado, arquivo apagado e pagamento feito não voltam. Liste as portas sem volta do seu negócio: elas sempre passam por uma pessoa ou ficam bloqueadas. O agente arquiva, não apaga. No vídeo aparece o caso de um agente que mandou um cupom não aprovado para cerca de 150 mil pessoas. https://www.youtube.com/watch?v=M7DZS0WnrGA
 
 ## Regra 6: o alarme não mora no cano que ele vigia
 - Lauren Tan: não automatize um loop ruim; se o ciclo de fazer e conferir ainda erra, repetir mais vezes só multiplica o erro. https://www.youtube.com/watch?v=O_zcc6Xl12g&t=960s
@@ -231,7 +231,7 @@ Crie `licoes/REFERENCIAS.md` com exatamente este conteúdo. É o que você lê q
 - Operação da Amora: a revisão semanal gerou dezenas de propostas e nenhuma foi feita (lição H-05). Proposta só anda quando o dono escolhe uma e ela ganha data.
 
 ## Por que isso importa
-- Lauren Tan: o time do Grok Bot mandou cerca de 11 mil mudanças para produção num mês, com cerca de 0,5% revertidas. https://www.youtube.com/watch?v=O_zcc6Xl12g&t=810s
+- Lauren Tan: o time do Grok Bot mandou cerca de 11 mil mudanças para produção num mês (10.926 em outubro), e a fatia revertida ficou estável em cerca de 0,5%. https://www.youtube.com/watch?v=O_zcc6Xl12g&t=810s
 - Lauren Tan, citando a engenheira Cindy Sridharan: cerca de 70% dos tokens do dia vão para verificar, e 20 a 30% para criar. https://www.youtube.com/watch?v=O_zcc6Xl12g&t=725s
 ```
 
