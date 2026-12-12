@@ -2,6 +2,8 @@
 name: self-learning-agent
 description: 'Use quando o dono pedir para instalar o loop de aprendizado ou mandar este arquivo. Cria registro de lições, guardrails no AGENTS.md, referências e a skill aprender-com-erro; prova com 5 testes.'
 version: '1.1.1'
+author: Bruno Okamoto / Pixel AI
+license: MIT
 metadata:
   hermes:
     tags:

@@ -73,4 +73,8 @@ python3 tests/test_verificar_instalacao.py
 
 ## Versão
 
-1.1.1 · dezembro de 2026 · Pixel AI Hub. Os números citados são dos autores das fontes e não foram auditados por nós.
+1.1.1 · dezembro de 2026 · Bruno Okamoto / Pixel AI. Os números citados são dos autores das fontes e não foram auditados por nós.
+
+## Licença
+
+MIT, © 2026 Bruno Okamoto / Pixel AI. Pode usar, copiar, adaptar e redistribuir, inclusive em trabalho pago, mantendo o aviso de licença. As fontes citadas (palestra, vídeo e artigos) continuam sendo dos seus autores; aqui só há links e resumos.
